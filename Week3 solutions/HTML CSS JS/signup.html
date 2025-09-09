@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>User Registration</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="validate.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h2>User Registration</h2>
+      <div class="datetime" id="datetime"></div>
+      <form id="regForm" onsubmit="return validateForm()">
+        <label>First Name:</label>
+        <input type="text" name="fname" /><br />
+
+        <label>Last Name:</label>
+        <input type="text" name="lname" /><br />
+
+        <label>Password:</label>
+        <input type="password" name="password" /><br />
+
+        <label>Confirm Password:</label>
+        <input type="password" name="cpassword" /><br />
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" /> Male
+        <input type="radio" name="gender" value="Female" /> Female<br />
+
+        <label>Mobile Number:</label>
+        <input type="text" name="mobile" /><br />
+
+        <label>DOB:</label>
+        <input type="text" name="dob" placeholder="DD-MM-YYYY" /><br />
+
+        <label>Email:</label>
+        <input type="text" name="email" /><br />
+
+        <label>Address:</label>
+        <textarea name="address"></textarea><br />
+
+        <input type="submit" value="Register" class="submit-btn" />
+      </form>
+    </div>
+  </body>
+</html>

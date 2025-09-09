@@ -1,0 +1,20 @@
+// DBUtil.java
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class DBUtil {
+    public static Connection getConnection() throws Exception {
+        // For Oracle
+        // String url = "jdbc:oracle:thin:@localhost:1521:xe";
+        // String user = "your_username";
+        // String password = "your_password";
+
+        // For MySQL
+        String url = "jdbc:mysql://localhost:3306/yourDB"; 
+        String user = "root";
+        String password = "root";
+
+        Class.forName("com.mysql.cj.jdbc.Driver"); // or oracle.jdbc.driver.OracleDriver
+        return DriverManager.getConnection(url, user, password);
+    }
+}

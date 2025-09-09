@@ -1,0 +1,123 @@
+// JDBCOperations.java
+import java.sql.*;
+
+public class JDBCOperations {
+
+    // Scenario 1
+    public static String getUserType(String userID) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT UserType FROM Users WHERE UserID=?")) {
+            ps.setString(1, userID);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) return rs.getString(1);
+        } catch (Exception e) { e.printStackTrace(); }
+        return null;
+    }
+
+    // Scenario 2
+    public static String getIncorrectAttempts(String userID) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT IncorrectAttempts FROM Users WHERE UserID=?")) {
+            ps.setString(1, userID);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                int attempts = rs.getInt(1);
+                if (attempts == 0) return "No Incorrect Attempt";
+                else if (attempts == 1) return "One Time";
+                else return "Incorrect Attempt Exceeded";
+            }
+        } catch (Exception e) { e.printStackTrace(); }
+        return null;
+    }
+
+    // Scenario 3
+    public static String changeUserType(String userID) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("UPDATE Users SET UserType='Admin' WHERE UserID=?")) {
+            ps.setString(1, userID);
+            int updated = ps.executeUpdate();
+            return updated > 0 ? "Update Success" : "Update Failed";
+        } catch (Exception e) { e.printStackTrace(); }
+        return "Update Failed";
+    }
+
+    // Scenario 4
+    public static int getLockStatus() {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("SELECT COUNT(*) FROM Users WHERE LockStatus=0")) {
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) return rs.getInt(1);
+        } catch (Exception e) { e.printStackTrace(); }
+        return 0;
+    }
+
+    // Scenario 5
+    public static String changeName(String id, String name) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("UPDATE Users SET Name=? WHERE UserID=?")) {
+            ps.setString(1, name);
+            ps.setString(2, id);
+            int updated = ps.executeUpdate();
+            return updated > 0 ? "Success" : "Falled";
+        } catch (Exception e) { e.printStackTrace(); }
+        return "Falled";
+    }
+
+    // Scenario 6
+    public static String changePassword(String password) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("UPDATE Users SET Password=? WHERE UserType='Admin'")) {
+            ps.setString(1, password);
+            int updated = ps.executeUpdate();
+            return updated > 0 ? "Changed" : "0";
+        } catch (Exception e) { e.printStackTrace(); }
+        return "0";
+    }
+
+    // Scenario 7
+    public static String addUser_1(UserBean bean) {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement("INSERT INTO Users VALUES (?, ?, ?, ?, ?, ?)")) {
+            ps.setString(1, bean.getUserID());
+            ps.setString(2, bean.getPassword());
+            ps.setString(3, bean.getName());
+            ps.setInt(4, bean.getIncorrectAttempts());
+            ps.setInt(5, bean.getLockStatus());
+            ps.setString(6, bean.getUserType());
+            int inserted = ps.executeUpdate();
+            return inserted > 0 ? "Success" : "Fall";
+        } catch (Exception e) { e.printStackTrace(); }
+        return "Fall";
+    }
+
+    // Main method to test
+    public static void main(String[] args) {
+        // Scenario 1
+        System.out.println("UserType: " + getUserType("A81001"));
+
+        // Scenario 2
+        System.out.println("Incorrect Attempts: " + getIncorrectAttempts("A81001"));
+
+        // Scenario 3
+        System.out.println("Change UserType: " + changeUserType("TA1002"));
+
+        // Scenario 4
+        System.out.println("LockStatus Count: " + getLockStatus());
+
+        // Scenario 5
+        System.out.println("Change Name: " + changeName("R51003", "Raghav"));
+
+        // Scenario 6
+        System.out.println("Change Password: " + changePassword("NewAdminPass"));
+
+        // Scenario 7
+        UserBean user = new UserBean();
+        user.setUserID("X9004");
+        user.setPassword("X9004");
+        user.setName("Meena");
+        user.setIncorrectAttempts(0);
+        user.setLockStatus(0);
+        user.setUserType("Employee");
+        System.out.println("Add User: " + addUser_1(user));
+    }
+}

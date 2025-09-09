@@ -1,0 +1,33 @@
+// RacePartA.java
+class Race implements Runnable {
+    private String name;
+    private static boolean winnerDeclared = false;
+
+    Race(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void run() {
+        for (int distance = 1; distance <= 100; distance++) {
+            if (winnerDeclared) break; // stop if someone already won
+
+            System.out.println(name + " ran " + distance + " meters");
+
+            if (distance == 100 && !winnerDeclared) {
+                winnerDeclared = true;
+                System.out.println("\n🏆 " + name + " wins the race!\n");
+            }
+        }
+    }
+}
+
+public class RacePartA {
+    public static void main(String[] args) {
+        Thread hare = new Thread(new Race("Hare"));
+        Thread tortoise = new Thread(new Race("Tortoise"));
+
+        hare.start();
+        tortoise.start();
+    }
+}

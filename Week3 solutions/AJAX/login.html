@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>XYZ Library - Login</title>
+  </head>
+  <body>
+    <h2>User Login</h2>
+    <form method="post" action="LoginServlet">
+      <div id="errorMsg" style="color: red">
+        <% String err = request.getParameter("error"); if (err != null) {
+        out.print(err); } %>
+      </div>
+      Email: <input type="text" name="email" /><br /><br />
+      Password: <input type="password" name="password" /><br /><br />
+      <input type="submit" value="Login" />
+    </form>
+  </body>
+</html>

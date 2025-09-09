@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="mobilesales.xsl"?>
+
+<MobileSales xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:noNamespaceSchemaLocation="mobilesales.xsd">
+
+    <Mobile>
+        <ModelID>1234</ModelID>
+        <ModelName>Moto G</ModelName>
+        <Brand>Motorola</Brand>
+        <Price>4000</Price>
+        <Color>Black</Color>
+        <SIMSize>Micro</SIMSize>
+        <Memory>8GB</Memory>
+        <Camera>Yes</Camera>
+        <TouchScreen>Yes</TouchScreen>
+        <NoSold>6</NoSold>
+        <StoreName>store1</StoreName>
+    </Mobile>
+
+    <Mobile>
+        <ModelID>3452</ModelID>
+        <ModelName>Canvas</ModelName>
+        <Brand>Micromax</Brand>
+        <Price>7000</Price>
+        <Color>Black</Color>
+        <SIMSize>Micro</SIMSize>
+        <Memory>8GB</Memory>
+        <Camera>Yes</Camera>
+        <TouchScreen>Yes</TouchScreen>
+        <NoSold>12</NoSold>
+        <StoreName>store2</StoreName>
+    </Mobile>
+
+    <Mobile>
+        <ModelID>6878</ModelID>
+        <ModelName>K6 Power</ModelName>
+        <Brand>Lenovo</Brand>
+        <Price>6000</Price>
+        <Color>White</Color>
+        <SIMSize>Nano</SIMSize>
+        <Memory>4GB</Memory>
+        <Camera>Yes</Camera>
+        <TouchScreen>Yes</TouchScreen>
+        <NoSold>8</NoSold>
+        <StoreName>store3</StoreName>
+    </Mobile>
+
+</MobileSales>

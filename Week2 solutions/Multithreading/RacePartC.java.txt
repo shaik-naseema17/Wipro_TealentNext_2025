@@ -1,0 +1,47 @@
+// RacePartC.java
+class RaceC implements Runnable {
+    private String name;
+    private static boolean winnerDeclared = false;
+
+    RaceC(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void run() {
+        for (int distance = 1; distance <= 100; distance++) {
+            if (winnerDeclared) break;
+
+            System.out.println(name + " ran " + distance + " meters");
+
+            // Hare sleeps after 60 meters
+            if (name.equals("Hare") && distance == 60) {
+                try {
+                    System.out.println("😴 Hare is sleeping at 60 meters...");
+                    Thread.sleep(1000); // sleep for 1000 ms
+                } catch (InterruptedException e) {
+                    e.printStackTrace();
+                }
+            }
+
+            if (distance == 100 && !winnerDeclared) {
+                winnerDeclared = true;
+                System.out.println("\n🏆 " + name + " wins the race!\n");
+            }
+        }
+    }
+}
+
+public class RacePartC {
+    public static void main(String[] args) {
+        Thread hare = new Thread(new RaceC("Hare"));
+        Thread tortoise = new Thread(new RaceC("Tortoise"));
+
+        // Hare still has higher priority
+        hare.setPriority(Thread.MAX_PRIORITY);
+        tortoise.setPriority(Thread.MIN_PRIORITY);
+
+        hare.start();
+        tortoise.start();
+    }
+}

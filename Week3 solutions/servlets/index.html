@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>AP Auctions</title>
+    <script>
+      function validateForm() {
+        let form = document.forms["bidForm"];
+        if (form["itemId"].value.trim() === "") {
+          alert("Required field! Item ID");
+          return false;
+        }
+        if (form["itemName"].value.trim() === "") {
+          alert("Required field! Item Name");
+          return false;
+        }
+        if (form["yourName"].value.trim() === "") {
+          alert("Required field! Your Name");
+          return false;
+        }
+        if (form["email"].value.trim() === "") {
+          alert("Required field! Your Email Address");
+          return false;
+        }
+        if (
+          form["amountBid"].value.trim() === "" ||
+          isNaN(form["amountBid"].value)
+        ) {
+          alert("Required field! Amount Bid (must be numeric)");
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </head>
+  <body>
+    <h2>Welcome to AP Auctions. Please Enter Bid.</h2>
+    <form
+      name="bidForm"
+      method="post"
+      action="BidServlet"
+      onsubmit="return validateForm()"
+    >
+      Item ID: <input type="text" name="itemId" /><br /><br />
+      Item Name: <input type="text" name="itemName" /><br /><br />
+      Your Name: <input type="text" name="yourName" /><br /><br />
+      Your Email Address: <input type="text" name="email" /><br /><br />
+      Amount Bid: <input type="text" name="amountBid" /><br /><br />
+      Auto-increment bid to match other bidders?:
+      <input type="checkbox" name="autoIncrement" /><br /><br />
+      <input type="submit" value="Submit Bid" />
+    </form>
+  </body>
+</html>

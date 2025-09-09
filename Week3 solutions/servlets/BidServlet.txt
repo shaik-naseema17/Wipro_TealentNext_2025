@@ -1,0 +1,38 @@
+
+import java.io.IOException;
+import javax.servlet.*;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
+
+@WebServlet("/BidServlet")
+public class BidServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+        throws ServletException, IOException {
+
+        // Collect form data
+        String itemId = request.getParameter("itemId");
+        String itemName = request.getParameter("itemName");
+        String yourName = request.getParameter("yourName");
+        String email = request.getParameter("email");
+        double amountBid = Double.parseDouble(request.getParameter("amountBid"));
+        boolean autoIncrement = request.getParameter("autoIncrement") != null;
+
+        // Create Bean
+        BidBean bid = new BidBean();
+        bid.setItemId(itemId);
+        bid.setItemName(itemName);
+        bid.setYourName(yourName);
+        bid.setEmail(email);
+        bid.setAmountBid(amountBid);
+        bid.setAutoIncrement(autoIncrement);
+
+        // Store bean in request
+        request.setAttribute("bid", bid);
+
+        // Forward to JSP
+        RequestDispatcher rd = request.getRequestDispatcher("result.jsp");
+        rd.forward(request, response);
+    }
+}BidServlet{
+
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>XYZ Library - Register</title>
+    <script src="js/validate.js"></script>
+  </head>
+  <body>
+    <h2>User Registration</h2>
+    <form
+      method="post"
+      action="RegisterServlet"
+      onsubmit="return validateRegistration()"
+    >
+      Email:
+      <input type="text" id="email" name="email" onblur="checkEmail()" />
+      <span id="emailMsg" style="color: red"></span><br /><br />
+
+      Password: <input type="password" name="password" /><br /><br />
+      Name: <input type="text" name="name" /><br /><br />
+      DOB: <input type="date" name="dob" /><br /><br />
+      Gender:
+      <input type="radio" name="gender" value="Male" />Male
+      <input type="radio" name="gender" value="Female" />Female<br /><br />
+      Occupation: <input type="text" name="occupation" /><br /><br />
+      City: <input type="text" name="city" /><br /><br />
+      Mobile: <input type="text" name="mobile" /><br /><br />
+
+      <input type="submit" value="Register" />
+    </form>
+  </body>
+</html>

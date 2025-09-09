@@ -1,0 +1,37 @@
+package com.library;
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
+import java.io.*;
+import java.sql.*;
+
+@WebServlet("/RegisterServlet")
+public class RegisterServlet extends HttpServlet {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+        throws IOException, ServletException {
+        try (Connection con = DBUtil.getConnection();
+             PreparedStatement ps = con.prepareStatement(
+                "INSERT INTO xyz_profile(email,password,name,dateOfBirth,gender,occupation,city,mobile) VALUES (?,?,?,?,?,?,?,?)")) {
+            
+            ps.setString(1, request.getParameter("email"));
+            ps.setString(2, request.getParameter("password"));
+            ps.setString(3, request.getParameter("name"));
+            ps.setString(4, request.getParameter("dob"));
+            ps.setString(5, request.getParameter("gender"));
+            ps.setString(6, request.getParameter("occupation"));
+            ps.setString(7, request.getParameter("city"));
+            ps.setString(8, request.getParameter("mobile"));
+
+            int i = ps.executeUpdate();
+            if (i > 0) {
+                response.sendRedirect("login.html");
+            } else {
+                response.getWriter().println("Registration Failed");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            response.getWriter().println("Error: " + e.getMessage());
+        }
+    }
+}

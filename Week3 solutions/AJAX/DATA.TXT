@@ -1,0 +1,23 @@
+CREATE DATABASE xyz_library;
+
+USE xyz_library;
+
+CREATE TABLE xyz_profile (
+    email VARCHAR(200) PRIMARY KEY,
+    password VARCHAR(200),
+    name VARCHAR(200),
+    dateOfBirth DATE,
+    gender VARCHAR(20),
+    occupation VARCHAR(200),
+    city VARCHAR(200),
+    mobile VARCHAR(20)
+);
+
+CREATE TABLE xyz_book (
+    bookid INT PRIMARY KEY AUTO_INCREMENT,
+    bookname VARCHAR(200),
+    category VARCHAR(100),
+    author VARCHAR(200),
+    description TEXT,
+    price DECIMAL(10,2)
+);
